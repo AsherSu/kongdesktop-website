@@ -54,6 +54,28 @@ node cli.mjs pack .\cpu-meter --out .\cpu-meter.kong`;
     ${snippet('PowerShell',commands)}
     <p>${t('打开 Kongdesktop → 插件中心 → 安装本地插件，选择生成的 cpu-meter.kong。然后在「已安装」中点击「添加到桌面」。','Open Kongdesktop → Plugin Center → Install local plugin. Choose cpu-meter.kong, then select Add to desktop under Installed.')}</p>`;
 }
+function naturalLanguageGuide(){
+  const prompt=t(
+    '请阅读 kong-widget/SKILL.md，帮我做一个叫「金辉圣诞树」的桌面组件。用金色粒子勾勒树身，让树缓慢旋转，树顶的五角星轻轻闪烁。请检查布局，打包成 golden-tree.kong，并告诉我文件的完整路径。',
+    'Read kong-widget/SKILL.md and create a desktop widget named Golden Christmas Tree. Shape the tree with golden particles, rotate it slowly and make the star at the top twinkle. Check the layout, package it as golden-tree.kong and give me the full file path.'
+  );
+  return `<ol class="creation-steps">
+    <li><h3>${t('下载 SDK','Download the SDK')}</h3>
+      <p><a href="${files}KongdesktopWidgetSDK-1.0.0.zip">${icon('download')} ${t('下载 Widget SDK','Download Widget SDK')}</a>${t(' 并解压。请使用 Windows x64，确保已安装 Node.js 22.13 或更高版本。',' and unzip it on Windows x64. Make sure Node.js 22.13 or later is installed.')}</p></li>
+    <li><h3>${t('将 SDK 设为工作目录','Set the SDK as your working directory')}</h3>
+      <p>${t('在 Codex 等编程助手中打开解压后的文件夹，选择能直接看到 <code>cli.mjs</code> 和 <code>kong-widget</code> 的那一层。首次使用时，让助手在这里运行 <code>npm ci</code> 安装依赖。','Open the extracted folder in a coding assistant such as Codex. Choose the folder containing both <code>cli.mjs</code> and <code>kong-widget</code>. On first use, ask the assistant to run <code>npm ci</code> there to install dependencies.')}</p></li>
+    <li><h3>${t('编写提示词','Write a prompt')}</h3>
+      <p>${t('告诉助手你想做什么组件、它长什么样、如何动起来。可以先复制下面的提示词，把金色换成自己喜欢的颜色。','Describe the widget, its appearance and how it should move. Try copying this prompt and replacing gold with your favorite color.')}</p>
+      ${snippet(t('示例提示词 · 金辉圣诞树','Sample prompt · Golden Christmas Tree'),prompt)}
+      <a href="#tree">${t('查看完整提示词和动态预览','See the full prompt and animated preview')} ↓</a></li>
+    <li><h3>${t('获取 .kong 文件','Find the .kong file')}</h3>
+      <p>${t('打包完成后，按助手给出的路径找到 <code>golden-tree.kong</code>。这是可以直接安装的组件包，无需解压。','Follow the path the assistant provides to find <code>golden-tree.kong</code>. It’s ready to install. Leave the package intact.')}</p></li>
+    <li><h3>${t('加载插件','Load the plugin')}</h3>
+      <p>${t('打开 Kongdesktop，进入「插件中心」，点击右上角的「＋ 安装本地插件」，选择刚生成的 <code>golden-tree.kong</code>。','Open Plugins in Kongdesktop, click “＋ Install local plugin” at the top right and select <code>golden-tree.kong</code>.')}</p></li>
+    <li><h3>${t('添加到桌面','Add to desktop')}</h3>
+      <p>${t('在「已安装」列表中找到「金辉圣诞树」，点击右侧的「添加到桌面」，再把圣诞树拖到喜欢的位置。','Find Golden Christmas Tree under Installed, click “Add to desktop” on the right and drag the tree into place.')}</p></li>
+  </ol>`;
+}
 function guideExamples(){return [
   ['holo',t('皮卡丘闪卡组件','Pikachu holo card'),t('从无到有','From scratch'),null,null,t(
     '用这张皮卡丘图片，借助 holo-card-studio 做一张有立体感的电光全息闪卡，生成 Kongdesktop 桌面组件。鼠标移开时，卡片自动轻轻摆动，彩虹高光扫过卡面。鼠标移入时，卡片跟随指针转动，点击可以翻面。请打包成 .kong 文件。',
@@ -154,10 +176,10 @@ function exampleBody([key,title,label,,,prompt,reference]){
 }
 function pluginGuide(){
   const demos=guideExamples();
-  const sections=[['data',t('数据来源','Data sources')],['syntax',t('插件语法介绍','Plugin syntax')],['examples',t('插件示例','Examples')]];
+  const sections=[['data',t('数据来源','Data sources')],['syntax',t('插件语法介绍','Plugin syntax')],['natural-language',t('自然语言创建组件','Create a widget with natural language')],['examples',t('插件示例','Examples')]];
   const heading=i=>`<h2><span>0${i+1}</span>${sections[i][1]}</h2>`;
   return `<div class="docs wrap" id="top">
-    <aside><b>${t('目录','Contents')}</b>${[...sections,...demos].map(([key,title],i)=>`<a href="#${key}" class="${i>2?'sub':''}">${title}</a>`).join('')}
+    <aside><b>${t('目录','Contents')}</b>${[...sections,...demos].map(([key,title],i)=>`<a href="#${key}" class="${i>=sections.length?'sub':''}">${title}</a>`).join('')}
       <a class="sdk" href="${files}KongdesktopWidgetSDK-1.0.0.zip">${icon('download')} Widget SDK</a></aside>
     <article>
       <div class="label">Kongdesktop　/　Widget SDK 1.0.0</div>
@@ -167,7 +189,8 @@ function pluginGuide(){
       <section id="data">${heading(0)}<p>${t('展开一行查看可用字段。读取数据前，在 manifest.json 的 permissions 数组里加入对应权限。例如读取 kong.cpu.usage 需要 system.cpu.read。纯视觉组件可以使用空数组 []。','Expand a row to see its fields. Add the permission to the permissions array in manifest.json. For example, kong.cpu.usage requires system.cpu.read. Visual-only widgets can use an empty array [].')}</p>
       <div class="columns"><span>${t('来源','Source')}</span><span>${t('对象','Object')}</span><span>${t('读取权限','Permission')}</span></div>${dataSources()}</section>
       <section id="syntax">${heading(1)}${syntax()}</section>
-      <section id="examples">${heading(2)}<p>${t('下载 .kong 文件可直接导入插件中心。若要修改组件，把源码 ZIP 解压到 SDK 根目录，将上方命令中的 cpu-meter 换成解压后的文件夹名。','Import a .kong file in Plugin Center. To edit it, extract the source ZIP into the SDK root and replace cpu-meter in the commands above with the extracted folder name.')}</p>
+      <section id="natural-language">${heading(2)}${naturalLanguageGuide()}</section>
+      <section id="examples">${heading(3)}<p>${t('下载 .kong 文件可直接导入插件中心。若要修改组件，把源码 ZIP 解压到 SDK 根目录，将上方命令中的 cpu-meter 换成解压后的文件夹名。','Import a .kong file in Plugin Center. To edit it, extract the source ZIP into the SDK root and replace cpu-meter in the commands above with the extracted folder name.')}</p>
         ${demos.map(demo=>{const [key]=demo;return `<section class="example${demo[6]?' with-reference':''}" id="${key}">
           ${exampleBody(demo)}
           ${key==='monitor'?`<p class="preview-note">${t('预览使用模拟数据。安装后，组件会显示本机的 CPU、内存、GPU 使用率和最近 30 秒的下载速度曲线。','The preview uses simulated data. Once installed, the widget shows local CPU, memory and GPU usage and the last 30 seconds of download speeds.')}</p>`:''}

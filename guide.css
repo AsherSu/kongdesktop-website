@@ -33,6 +33,20 @@
 .snippet>div{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#141820;border-bottom:1px solid var(--line);padding:11px 18px;font-size:13px;color:#b8c2ce}
 .snippet button{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#94cff3}
 .snippet pre{padding:18px;margin:0;overflow:auto;tab-size:2}
+.creation-steps{padding:0;margin:28px 0 0;list-style:none;counter-reset:step}
+.creation-steps li{position:relative;padding:0 0 26px 44px;counter-increment:step}
+.creation-steps li:last-child{padding-bottom:0}
+.creation-steps li::before{content:counter(step);position:absolute;left:0;top:0;display:grid;place-items:center;width:28px;height:28px;border:1px solid #38526a;border-radius:50%;background:#101b29;color:var(--blue);font:14px Consolas,monospace}
+.creation-steps li:not(:last-child)::after{content:"";position:absolute;left:14px;top:35px;bottom:5px;width:1px;background:#263848}
+.creation-steps h3{font-size:18px;line-height:30px;margin:0}
+.creation-steps p{margin-top:4px}
+.creation-steps a{color:var(--blue)}
+.creation-steps a:hover{text-decoration:underline}
+.creation-steps li>a{font-size:14px}
+.creation-steps .snippet{margin:12px 0 8px}
+.creation-steps pre{white-space:pre-wrap}
+.creation-steps pre code{font-family:inherit;line-height:1.8}
+.creation-steps .snippet button{flex:none}
 .example{padding:38px 0;border-bottom:1px solid var(--line)}
 .example-grid{display:grid;grid-template-columns:minmax(0,1fr) 40%;align-items:center;gap:32px}
 .example-grid h3{font-size:25px;margin:0}.example-grid .label{margin-bottom:8px}
