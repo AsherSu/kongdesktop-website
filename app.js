@@ -1,7 +1,7 @@
 const $ = selector => document.querySelector(selector);
 const modal = $('#modal');
 const repo = 'https://github.com/AsherSu/kongdesktop';
-const tag = 'v1.0.1';
+const tag = 'v1.0.2';
 const releases = `${repo}/releases`;
 const files = `${releases}/download/${tag}/`;
 const state = {english:location.search.includes('lang=en'), light:false, layout:0};
@@ -148,13 +148,13 @@ function popup(content,kind,title){
 }
 function downloads(){
   const options=[
-    [t('Windows 安装包','Windows installer'),'KongdesktopSetup-1.0.0.exe','EXE · 33.1 MB'],
-    [t('Windows 便携版','Windows portable'),'Kongdesktop-1.0.0-win-x64.zip','ZIP · 56.7 MB'],
-    ['Widget SDK','KongdesktopWidgetSDK-1.0.0.zip','ZIP · 6.2 MB']
+    [t('Windows EXE 版本','Windows EXE version'),'KongdesktopSetup-1.0.0.exe','EXE · 68.0 MB'],
+    [t('Windows ZIP 版本','Windows ZIP version'),'Kongdesktop-1.0.0-win-x64.zip','ZIP · 108.3 MB'],
+    ['Widget SDK','KongdesktopWidgetSDK-1.0.0.zip','ZIP · 6.7 MB']
   ];
   popup(`<h3>${t('下载 Kongdesktop','Download Kongdesktop')}</h3><p>${tag}　·　Windows 10 / 11 x64</p>
     ${options.map(([name,file,size])=>`<a class="package" href="${files+file}">${icon('download')}${name}<small>${size}</small></a>`).join('')}
-    <p>${t('此版本为未签名构建。便携版需要 WebView2 Runtime，动态壁纸需另备 mpv。','Unsigned release. The portable build requires WebView2 Runtime. Live wallpaper requires a separate mpv installation.')}</p>
+    <p>${t('此版本为未签名构建。EXE 和 ZIP 版本均内置 mpv 动态壁纸播放器及依赖。ZIP 版本需要 WebView2 Runtime。','Unsigned release. Both EXE and ZIP versions include the mpv live wallpaper player and its dependencies. The ZIP version requires WebView2 Runtime.')}</p>
     ${link(releases+'/tag/'+tag,t('发布说明','Release notes'))}　${link(files+'SHA256SUMS.txt','SHA256SUMS')}`,'downloads',t('下载','Download'));
 }
 function menu(open){
