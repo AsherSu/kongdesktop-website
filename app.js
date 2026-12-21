@@ -4,7 +4,12 @@ const repo = 'https://github.com/AsherSu/kongdesktop';
 const tag = 'v1.0.1';
 const releases = `${repo}/releases`;
 const files = `${releases}/download/${tag}/`;
-const state = {english:location.search.includes('lang=en'), light:false, layout:0, example:0};
+const state = {english:location.search.includes('lang=en'), light:false, layout:0};
+const pluginRepo='https://github.com/AsherSu/kongdesktop-plugins';
+const pluginTag='v1.0.0';
+const pluginSlugs={tree:'noel',holo:'pika-volt',monitor:'system-monitor',docker:'docker-harbor',fireworks:'fireworks-atlas'};
+const pluginAsset=key=>`${pluginRepo}/releases/download/${pluginTag}/${pluginSlugs[key]}.kong`;
+const pluginSource=key=>`${pluginRepo}/tree/${pluginTag}/plugins/${pluginSlugs[key]}`;
 const t = (zh,en) => state.english ? en : zh;
 const paths = {
   download:'M12 3v12m-5-5 5 5 5-5M3 15v3a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3v-3',
@@ -20,6 +25,7 @@ const paths = {
 };
 const icon = name => `<svg class="icon" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name]}"/></svg>`;
 const logo = '<img src="assets/logo.png" alt="">';
+const onGuide = document.body.id === 'plugin-guide';
 const brand = `<a class="brand" href="#home">${logo}Kongdesktop</a>`;
 const link = (url,text) => `<a href="${url}" target="_blank" rel="noopener">${text}</a>`;
 const download = () => `<button class="primary" data-action="download">${icon('download')}${t('免费下载','Free download')}</button>`;
@@ -43,22 +49,45 @@ function hero(){
     <a class="meta" href="${releases}/tag/${tag}" target="_blank" rel="noopener">Kongdesktop ${tag}　·　Windows x64　·　Widget SDK 1.0.0</a></div>
     <div class="window">${windowContent()}</div></section>`;
 }
-function examples(){return [
-  ['clock',t('山景时钟','Clock'),t('做一个横向的山景时钟，白色大数字显示时间，下方用一行小字显示日期和星期。','Create a wide mountain clock with large white numbers and the date and weekday underneath.')],
-  ['weather',t('天气预报','Weather'),t('做一个半透明的天气组件，显示上海当前气温和天气图标，底部横排未来四小时的预报。','Build a translucent weather panel for Shanghai with the current temperature, an icon, and four hours of forecasts.')],
-  ['performance',t('系统监测','Performance'),t('用三个彩色圆环显示 CPU、内存和 GPU 占用率，下方画出实时网速曲线。','Show CPU, RAM and GPU usage in three colored rings, with a live network chart below.')]
-]}
+function treePrompt(){
+  return t(`创建一棵具有电影级光影效果的高级黑金圣诞树。
+
+使用大量金色微粒、金属球体、红色宝石、镜面立方体和细碎星尘构建立体圣诞树。
+
+采用香槟金、祖母绿、酒红色配色，搭配柔和的金色泛光和真实金属反射。
+
+数条金色光丝围绕树身缓慢螺旋流动，顶部是一颗璀璨的立体黄金五角星，周围不断散发细小的金色火花。
+
+圣诞树整体优雅缓慢旋转，灯光具有随机呼吸感，金色尘埃在空气中自然漂浮。
+
+整体呈现奢侈品圣诞橱窗的视觉质感，精致、克制、华丽、富有空间层次。
+
+使用kong-widget目录下的skill 生成桌面组件`,
+    `Create an elegant black and gold Christmas tree with cinematic lighting.
+
+Build a three-dimensional tree from gold particles, metallic baubles, red gems, mirrored cubes and fine stardust.
+
+Use champagne gold, emerald green and burgundy with soft golden bloom and realistic metallic reflections.
+
+Wind several fine golden ribbons of light around the tree in slow spirals. Crown it with a brilliant three-dimensional gold star that emits tiny golden sparks.
+
+Rotate the tree slowly. Let the lights pulse independently and flecks of gold drift through the air.
+
+Give it the depth and understated glamour of a luxury holiday window display.
+
+Use the skill in the kong-widget folder to generate a desktop widget.`);
+}
 function demo(){
-  const list=examples(), [key,,prompt]=list[state.example];
-  return `<div><span class="label">${icon('star')} ${t('AI 小组件','AI widgets')}</span><h3>${t('说出想法，看看组件长什么样','Describe a widget and see a sample')}</h3>
-    <p>${t('选一个示例，复制提示词到打开了 Widget SDK 的编程助手中。你可以改写颜色、布局和要显示的数据。','Choose an example and copy the prompt into a coding assistant with the SDK folder open. Adjust the colors, layout or data to suit you.')}</p>
-    <div class="tabs">${group('example',list.map(x=>x[1]),state.example)}</div>
-    <div class="prompt"><span>${prompt}</span><button data-action="copy">${icon('copy')}${t('复制提示词','Copy prompt')}</button></div></div>
-    <div class="sample demo-art">${desktopParts(t).widget(key)}</div>`;
+  return `<div class="tree-intro"><span class="label">${icon('star')} ${t('AI 小组件','AI widgets')}</span>
+    <h3>${t('金辉圣诞树','Golden Christmas tree')}</h3>
+    <p>${t('53,200 颗金色微粒勾勒出树形。树身缓缓转动，金色光丝从宝石和镜面方块之间穿过。','53,200 golden particles trace a rotating tree. Ribbons of light weave between gemstones and mirrored cubes.')}</p>
+    <div class="prompt"><div class="prompt-head"><b>${t('生成提示词','Creation prompt')}</b><button data-action="copy" aria-live="polite">${icon('copy')}${t('复制完整提示词','Copy full prompt')}</button></div><span>${treePrompt()}</span></div>
+    <div class="tree-actions"><a class="primary" href="${pluginAsset('tree')}">${icon('download')}${t('下载组件','Download')} .kong</a>${link(pluginSource('tree'),t('查看源码','View source')+' ↗')}</div>
+    </div><button class="tree-demo" data-action="zoom" aria-label="${t('放大圣诞树动态预览','Enlarge animated tree preview')}"><img src="examples/tree-motion.webp" alt="${t('金辉圣诞树动态预览','Golden Christmas tree in motion')}"></button>`;
 }
 function guide(){
   const steps=[['create',t('用编程助手制作组件','Create with a coding assistant'),t('解压 Widget SDK，在编程助手中打开这个文件夹。描述你需要的组件，预览满意后，让助手打包成 .kong 文件。','Unzip the SDK and open the folder in your coding assistant. Describe your widget, preview it and ask the assistant to export a .kong file.'),files+'KongdesktopWidgetSDK-1.0.0.zip',t('下载 Widget SDK','Download Widget SDK')],['install',t('把组件放到桌面','Add it to your desktop'),t('打开 Kongdesktop 插件中心，选择「安装本地插件」，导入 .kong 文件。在「已安装」中点击「添加到桌面」。','Choose Install local plugin in the Kongdesktop Plugin Center and import your .kong file. Select Add to desktop under Installed.'),repo+'#readme',t('查看完整教程','Open the full guide')]];
-  return `<section class="band" id="features"><div class="wrap"><span class="label">${t('组件定制','Custom widgets')}</span><h2>${t('从一句话到一个桌面组件','From a sentence to a widget')}</h2><p>${t('想让时钟配合壁纸的颜色，或是把网速画成波浪？从下面的示例开始。','Match your clock to your wallpaper or turn network traffic into waves. Start with a sample below.')}</p>
+  return `<section class="band" id="features"><div class="wrap"><span class="label">${t('组件定制','Custom widgets')}</span><h2>${t('从一句话到一个桌面组件','From a sentence to a widget')}</h2><p>${t('这棵圣诞树由文字描述生成。复制提示词，在 Widget SDK 目录中交给编程助手，试试换一套配色。','This tree started with a text prompt. Copy it into a coding assistant with the Widget SDK folder open and try a new color palette.')}</p>
     <div class="panel demo">${demo()}</div><div class="two">${steps.map(([src,title,desc,url,cta],i)=>`<article class="panel"><span class="label">0${i+1}　${i?'Kongdesktop':'Widget SDK'}</span><h3>${title}</h3><p>${desc}</p>${link(url,cta+' ↗')}<button class="screenshot" data-action="zoom"><img src="assets/${src}.webp" alt="${title}"></button></article>`).join('')}</div></div></section>`;
 }
 function gallery(){
@@ -88,18 +117,25 @@ function bottom(){
 }
 function render(){
   document.documentElement.lang=t('zh-CN','en');
-  document.title='Kongdesktop · '+t('一句话定制私人桌面组件','Personal desktop widgets in one sentence');
+  document.title='Kongdesktop · '+(onGuide?t('插件指南','Plugin guide'):t('一句话定制私人桌面组件','Personal desktop widgets in one sentence'));
+  const query=t('','?lang=en');
+  const home=onGuide?'index.html'+query:'';
   const language=`<button class="lang" data-action="lang">${icon('globe')}${t('EN','中文')}</button>`;
   $('#site').innerHTML=`<header><div class="wrap">${brand}
-    <nav><a href="#home">${t('首页','Home')}</a>${link(releases,t('版本','Releases'))}<a href="#help">${t('帮助','Help')}</a>${link(repo+'/issues',t('反馈','Feedback'))}${language}</nav>
+    <nav><a href="${home}#home">${t('首页','Home')}</a><a href="guide.html${query}" ${onGuide?'class="active" aria-current="page"':''}>${t('插件指南','Plugin guide')}</a>${link(releases,t('版本','Releases'))}<a href="${home}#help">${t('帮助','Help')}</a>${link(repo+'/issues',t('反馈','Feedback'))}${language}</nav>
     <div class="tools"><a class="git" href="${repo}" target="_blank" rel="noopener" aria-label="GitHub">${icon('github')}</a>${language}
     <button class="primary" data-action="download">${icon('download')}${t('下载','Download')}</button>
     <button data-action="menu" aria-label="${t('菜单','Menu')}" aria-expanded="false">${icon('menu')}</button></div></div></header>
-    <main>${hero()}${guide()}${gallery()}${bottom()}</main>`;
+    <main>${onGuide?pluginGuide():hero()+guide()+gallery()+bottom()}</main>`;
+  if(onGuide){
+    $('.brand').href=home+'#home';
+    mountFireworks();
+  }
   updateHeader();
 }
 function updateHeader(){
   $('header').classList.toggle('scrolled',scrollY>24);
+  if(onGuide){highlightSection();return}
   const help=$('#help').getBoundingClientRect().top<100;
   $('nav a[href="#home"]').classList.toggle('active',!help);
   $('nav a[href="#help"]').classList.toggle('active',help);
@@ -141,20 +177,17 @@ document.addEventListener('click',async event=>{
       const kind=element.matches('.sample')?'square':element.matches('img')?'photo':'wide';
       popup(element.outerHTML,kind,t('放大预览','Enlarged preview')); break;
     }
-    case 'layout': case 'theme': case 'example': {
-      if(action==='example'){state.example=+i;$('.demo').innerHTML=demo()}
-      else {
-        if(action==='theme') state.light=Boolean(+i);
-        else state.layout=+i;
-        $('.window').innerHTML=windowContent();
-      }
+    case 'layout': case 'theme': {
+      if(action==='theme') state.light=Boolean(+i);
+      else state.layout=+i;
+      $('.window').innerHTML=windowContent();
       $(`[data-action="${action}"][data-i="${i}"]`).focus({preventScroll:true});
       break;
     }
     case 'copy': {
       const original=button.innerHTML;
       try{
-        await navigator.clipboard.writeText(examples()[state.example][2]);
+        await navigator.clipboard.writeText(treePrompt());
         button.textContent=t('已复制','Copied');
       }catch{
         const range=document.createRange();

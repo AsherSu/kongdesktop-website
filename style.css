@@ -9,13 +9,13 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #61
 .icon{height:16px;width:16px;flex:none;vertical-align:middle}
 header{position:fixed;inset:0 0 auto;z-index:10;border-bottom:1px solid #ffffff0a;transition:background .3s}
 header.scrolled,header:has(.open){backdrop-filter:blur(20px);background:#090a0cdf}
-header .wrap,.tools,nav,.brand,.lang,.primary,.secondary,.actions,.notes,.titlebar,.switch,.switch button,.under,.tabs,.label,.prompt button,.package,.close,.git,[data-action=menu]{display:flex;align-items:center}
+header .wrap,.tools,nav,.brand,.lang,.primary,.secondary,.actions,.notes,.titlebar,.switch,.switch button,.under,.label,.prompt button,.package,.close,.git,[data-action=menu]{display:flex;align-items:center}
 header .wrap{height:56px;justify-content:space-between}
 .brand{gap:11px;font-size:15px;letter-spacing:-.4px;font-weight:650;color:var(--fg)}
 .brand img{width:24px;border-radius:6px}
 nav{padding:4px;background:#ffffff03;border:1px solid var(--line);border-radius:24px;gap:2px;color:#a6acb6;font-size:14px}
 nav a{line-height:28px;padding:0 14px;border-radius:18px;position:relative}
-nav a:hover,.tools a:hover,.lang:hover,.switch button:hover,.tabs button:hover{background:#ffffff0b;color:white}
+nav a:hover,.tools a:hover,.lang:hover,.switch button:hover{background:#ffffff0b;color:white}
 nav a.active{background:#ffffff20;color:white;box-shadow:inset 0 1px 0 #ffffff17,0 1px 5px #0005}
 nav a.active:after{content:'';position:absolute;bottom:0;left:25%;right:25%;height:1px;background:linear-gradient(90deg,transparent,#82ddff,transparent)}
 .tools{gap:8px;font-size:12px;color:#a7acb4;padding-right:6px}
@@ -66,15 +66,22 @@ h3+p{margin:10px 0 20px;font-size:14px}
 .panel{position:relative;background:linear-gradient(170deg,#12151b,#0d0e12 80%);border:1px solid var(--line);border-radius:16px;padding:32px;box-shadow:0 18px 30px #0002}
 .demo,.two,.cards,.specs,footer .wrap{display:grid;gap:16px}
 .demo,.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.demo{align-items:center;margin-bottom:16px;gap:32px}
-.demo .label{width:fit-content;padding:4px 10px;border-radius:18px;background:#28466c33;border:1px solid #3972bb77}
-.demo .demo-art{aspect-ratio:1.38;background:radial-gradient(ellipse at 50% 0,#203b6a99,transparent 88%),#090b0f;border:1px solid var(--line)}
-.demo .demo-art .widget{font-size:3.5cqw;box-shadow:0 10px 35px #0005;background-color:#131821}
-.tabs{gap:6px;flex-wrap:wrap}
-.tabs button,.prompt button{font-size:12px;border:1px solid var(--line);border-radius:10px;padding:6px 12px;background:#ffffff06;color:#b6bcc6}
-.tabs [aria-pressed=true]{background:#16233d;color:#eaf3ff;border-color:#4366a2}
-.prompt{font-size:14px;line-height:1.65;color:#e0e4eb;background:#090a0e;border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:14px}
-.prompt button{margin:12px 0 0 auto;gap:5px}.prompt .icon{width:13px}.prompt button:hover{background:#ffffff15}
+.demo{align-items:center;margin-bottom:16px;gap:36px;background:radial-gradient(ellipse at 75% 35%,#30251855,transparent 63%),linear-gradient(125deg,#131519,#0d0e11);overflow:hidden}
+.demo:before{background:linear-gradient(90deg,transparent,#f7ce8055,transparent)}
+.demo .label{color:#f1cd8b;margin-bottom:12px}
+.demo h3{font-size:clamp(26px,3vw,36px);font-weight:600}
+.demo h3+p{color:#b9b7b1;line-height:1.75}
+.prompt{font-size:14px;line-height:1.65;color:#e3e1db;background:#0a0b0db3;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0 22px}
+.prompt-head,.tree-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.prompt-head{justify-content:space-between;margin-bottom:12px}
+.prompt-head b{font-size:13px;color:#b2b1ad;font-weight:500}
+.prompt button{font-size:12px;border:1px solid #e6b75b33;border-radius:8px;padding:6px 10px;color:#f1cd8b;gap:5px}
+.prompt .icon{width:13px}.prompt button:hover{background:#ffffff15}
+.prompt>span{white-space:pre-line;line-height:1.45;display:block;overflow-wrap:anywhere}
+.tree-demo{display:block;width:100%;max-width:480px;justify-self:center;border-radius:6% / 5%;overflow:hidden;cursor:zoom-in;background:#070b0b;box-shadow:0 6px 32px #0004}
+.tree-demo img{display:block;width:100%;height:auto;aspect-ratio:4/5}
+.tree-actions{gap:20px;font-size:14px}.tree-actions .primary{font-size:14px;padding:0 18px;height:40px;background:#ffe4aa}
+.tree-actions a:last-child{color:#d5c9b4}.tree-actions a:hover{color:white}.tree-actions .primary:hover{color:#17140c;background:#fff0d2}
 .two article{display:flex;flex-direction:column;align-items:start}
 .two a,.downloads>a:not(.package){font-size:13px;color:var(--blue);margin:auto 0 22px}
 .screenshot img{display:block;width:100%;aspect-ratio:1.45;object-fit:cover;object-position:top;border-radius:10px;border:1px solid var(--line)}
@@ -115,8 +122,8 @@ dialog::backdrop{background:#020305d9;backdrop-filter:blur(8px)}
 @media(max-width:920px){
   .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
   .under{flex-direction:column}.panel{padding:22px}.card{padding:14px}
-  .demo{grid-template-columns:1fr 1fr;gap:14px}
-  .demo .demo-art{aspect-ratio:1}.tabs button{padding:6px 9px}
+
+  .demo{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
   .specs{grid-template-columns:1fr 1fr}
 }
 @media(max-width:760px){
@@ -136,7 +143,7 @@ dialog::backdrop{background:#020305d9;backdrop-filter:blur(8px)}
   .under{padding:12px;gap:10px;font-size:11px}.under .switch{width:100%}
   .under button{font-size:clamp(10px,2.9vw,12px);flex:1;padding:2px 0;gap:4px;white-space:nowrap}
   .band{padding:78px 0}h2,.tech h2,.cta h2,.faq h2{font-size:29px}h3{font-size:21px}h2+p{font-size:15px;margin-bottom:32px}
-  .demo,.two{grid-template-columns:minmax(0,1fr)}.demo .demo-art{aspect-ratio:1.35}.demo{gap:20px}
+  .demo,.two{grid-template-columns:minmax(0,1fr)}.tree-demo{grid-row:1;max-width:350px}.demo .prompt{padding:14px}.demo .tree-actions{gap:12px}.demo .prompt>span{font-size:13px}.demo{gap:20px}
   .faq{margin:70px auto}.specs b{font-size:20px}.cta{padding:52px 14px}
   .primary,.secondary{padding:0 19px;font-size:14px}
   .downloads{padding:26px 18px}.package{padding:12px}.package small{font-size:10px}
@@ -149,3 +156,4 @@ dialog::backdrop{background:#020305d9;backdrop-filter:blur(8px)}
 @media(prefers-reduced-motion:reduce){
   :root{scroll-behavior:auto}*{transition:none!important}
 }
+@media(min-width:761px) and (max-width:940px){nav a{padding-inline:8px;white-space:nowrap;font-size:13px}.tools{gap:4px;padding-right:0}.brand{gap:6px}header .wrap{width:calc(100% - 30px)}}
